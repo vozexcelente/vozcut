@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Video Edit Pro</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0f0f0f;
+    color:white;
+    overflow:hidden;
+}
+
+.app{
+    display:flex;
+    height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:90px;
+    background:#151515;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:20px 0;
+    gap:25px;
+    border-right:1px solid #2b2b2b;
+}
+
+.tool{
+    width:60px;
+    height:60px;
+    background:#232323;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:13px;
+    text-align:center;
+}
+
+.tool:hover{
+    background:#ff0066;
+    transform:scale(1.05);
+}
+
+/* MAIN */
+
+.main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+/* TOPBAR */
+
+.topbar{
+    height:70px;
+    background:#151515;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+    border-bottom:1px solid #2b2b2b;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#ff0066;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+}
+
+button{
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.primary{
+    background:#ff0066;
+    color:white;
+}
+
+.secondary{
+    background:#262626;
+    color:white;
+}
+
+/* PREVIEW */
+
+.preview-container{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#111;
+    position:relative;
+}
+
+video{
+    width:80%;
+    max-height:70vh;
+    border-radius:25px;
+    background:black;
+}
+
+/* TIMELINE */
+
+.timeline{
+    height:180px;
+    background:#151515;
+    border-top:1px solid #2b2b2b;
+    padding:20px;
+}
+
+.timeline-header{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+
+.track{
+    height:70px;
+    background:#232323;
+    border-radius:20px;
+    position:relative;
+    overflow-x:auto;
+    display:flex;
+    align-items:center;
+    padding:10px;
+    gap:10px;
+}
+
+.clip{
+    min-width:180px;
+    height:50px;
+    background:linear-gradient(45deg,#ff0066,#ff6600);
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+    cursor:pointer;
+}
+
+/* CONTROLS */
+
+.controls{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:15px;
+}
+
+.control-btn{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:#1f1f1f;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-size:20px;
+    transition:0.3s;
+}
+
+.control-btn:hover{
+    background:#ff0066;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.sidebar{
+    width:70px;
+}
+
+.tool{
+    width:50px;
+    height:50px;
+    font-size:10px;
+}
+
+video{
+    width:95%;
+}
+
+.timeline{
+    height:160px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="tool">✂️<br>Cortar</div>
+
+        <div class="tool">🎵<br>Áudio</div>
+
+        <div class="tool">📝<br>Texto</div>
+
+        <div class="tool">✨<br>Efeitos</div>
+
+        <div class="tool">🎨<br>Filtros</div>
+
+        <div class="tool">📸<br>Imagem</div>
+
+        <div class="tool">⚡<br>Transição</div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <div class="logo">
+                Edits Studio
+            </div>
+
+            <div class="actions">
+
+                <input type="file" id="videoInput" accept="video/*" hidden>
+
+                <button class="secondary" onclick="document.getElementById('videoInput').click()">
+                    Importar
+                </button>
+
+                <button class="primary" onclick="exportVideo()">
+                    Exportar HD
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="preview-container">
+
+            <video id="videoPlayer" controls></video>
+
+            <div class="controls">
+
+                <div class="control-btn" onclick="playVideo()">▶️</div>
+
+                <div class="control-btn" onclick="pauseVideo()">⏸️</div>
+
+                <div class="control-btn" onclick="rewindVideo()">⏪</div>
+
+            </div>
+
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="timeline">
+
+            <div class="timeline-header">
+
+                <h3>Linha do Tempo</h3>
+
+                <span>1080p • 60fps</span>
+
+            </div>
+
+            <div class="track">
+
+                <div class="clip">Vídeo Principal</div>
+
+                <div class="clip">Música</div>
+
+                <div class="clip">Texto</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const videoInput = document.getElementById("videoInput");
+const videoPlayer = document.getElementById("videoPlayer");
+
+videoInput.addEventListener("change", function(){
+
+    const file = this.files[0];
+
+    if(file){
+
+        const url = URL.createObjectURL(file);
+
+        videoPlayer.src = url;
+
+    }
+
+});
+
+function playVideo(){
+
+    videoPlayer.play();
+
+}
+
+function pauseVideo(){
+
+    videoPlayer.pause();
+
+}
+
+function rewindVideo(){
+
+    videoPlayer.currentTime -= 5;
+
+}
+
+function exportVideo(){
+
+    alert("Exportação iniciada em HD!");
+
+}
+
+</script>
+
+</body>
+</html>
